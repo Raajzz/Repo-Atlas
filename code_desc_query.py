@@ -1,5 +1,4 @@
 import weaviate
-import os
 from dotenv import load_dotenv
 import json
 
@@ -15,14 +14,14 @@ def add_data(client, data):
             }
             batch.add_data_object(
                 data_object = properties,
-                class_name = "code_desc"
+                class_name = "code_desc_new_2"
             )
 
-def create_weaviate_class(client):
+def create_weaviate_class(client, class_name):
 
     # Creating schema for weaviate database
     class_obj = {
-        "class": "code_desc",
+        "class": class_name,
         "vectorizer": "text2vec-openai",
         "moduleConfig": {
             "text2vec-openai": {},
@@ -35,16 +34,11 @@ def create_weaviate_class(client):
         client.schema.create_class(class_obj)
     except weaviate.UnexpectedStatusCodeException as e:
         print(e)
-    
-    data = None
-    with open("./input_to_vdb_condensed.json", "r") as json_file:
-        data = json.load(json_file)
-    add_data(client, data)
 
 def query_all_records(client):
     all_response = (
         client.query
-        .get("code_desc", ["file_route", "file_code_desc"])
+        .get("code_desc_new_2", ["file_route", "file_code_desc"])
         .do()
     )
     print(json.dumps(all_response, indent=4))
@@ -54,27 +48,10 @@ def query_single_record(client):
 
     response = (
         client.query
-        .get("code_desc", ["file_route", "file_code_desc"])
+        .get("code_desc_new_2", ["file_route", "file_code_desc"])
         .with_near_text({"concepts": query_text})
         .with_limit(1)
         .do()
     )
     
     return response
-
-def main():
-    # Initializing weaviate client
-    client = weaviate.Client(
-        url=os.environ["WEAVIATE_DB_URL"],
-        auth_client_secret=weaviate.AuthApiKey(api_key=os.environ["WEAVIATE_API_KEY"]),
-        additional_headers={
-            "X-OpenAI-Api-Key": os.environ["OPENAI_API_KEY"]
-        }
-    )
-
-    response = query_single_record(client)
-    
-    print(json.dumps(response, indent=4))
-
-if __name__=="__main__":
-    main()
