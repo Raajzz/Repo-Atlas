@@ -36,12 +36,12 @@ def create_weaviate_class(client, class_name):
         print(e)
 
 def query_all_records(client):
-    all_response = (
+    response = (
         client.query
         .get("code_desc_new_2", ["file_route", "file_code_desc"])
         .do()
     )
-    print(json.dumps(all_response, indent=4))
+    return response
 
 def query_single_record(client):
     query_text = input("Enter the query text: ")

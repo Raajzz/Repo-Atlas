@@ -24,23 +24,22 @@ def demonstrate_output(main_code_list, combined_desc):
         print("File Path: " + each_dict["file_route"])
         print("File Description: " + each_dict["file_code_desc"])
         print("\n")
-    print("\nCombined Description:\n")
     print(combined_desc)
 
 def main():
     
-    # main_code_list = []
-    # combined_desc = None 
-    # main_code_list, combined_desc = get_code_descriptions()
+    main_code_list = []
+    combined_desc = None 
+    main_code_list, combined_desc = get_code_descriptions()
     
-    # vdb_list = []
+    vdb_list = []
     
-    # for dict in main_code_list:
-    #     temp_dict = {
-    #         "file_route": dict["file_route"],
-    #         "file_code_desc": dict["file_code_desc"]
-    #     }
-    #     vdb_list.append(temp_dict)
+    for dict in main_code_list:
+        temp_dict = {
+            "file_route": dict["file_route"],
+            "file_code_desc": dict["file_code_desc"]
+        }
+        vdb_list.append(temp_dict)
     
     client = weaviate.Client(
     url=os.environ["WEAVIATE_DB_URL"],
@@ -50,8 +49,8 @@ def main():
         }
     )
     
-    # create_weaviate_class(client, "code_desc_new_2")
-    # add_data(client, vdb_list)
+    create_weaviate_class(client, "code_desc_new_2")
+    add_data(client, vdb_list)
     response = query_single_record(client)
     print(json.dumps(response, indent=4))
 

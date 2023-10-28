@@ -37,5 +37,7 @@
 - Which inturn would allow us to search and find the necessary `file_route` and `file_code_desc` thereby providing us the position of the file and what the file does.
 
 1. Firstly, we'll extract the `file_route` and `file_code_desc` from the overall `main_code_desc` dictionary.
-2. We'll connect the python file with weaviate sandbox. We'll use OpenAI itself right now, if that isn't working out then we'll move onto using some other model with better rate policy (although, it's much better to use OpenAI itself for creating the necessary embeddings). 
-
+2. After which, we'll create a `weaviate` client by providing the vector database url, the weaviate api key and the openai api key for performing vector embeddings. Once we have the client, we can use this client to create a new class, add objects or perform queries.  
+3. We create the class within a try..except block as creating a class with a duplicate name will throw an exception.
+4. After creating a class, we add the needed objects by passing in the client and the data, we batch input the data into the vector database.
+5. Once we have added all the data, we can now get a query from the user and then perform a fetch operation on the vector database. We then prettify the response and then print it to the user.
