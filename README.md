@@ -38,3 +38,4 @@
 
 1. Firstly, we'll extract the `file_route` and `file_code_desc` from the overall `main_code_desc` dictionary.
 2. We'll connect the python file with weaviate sandbox. We'll use OpenAI itself right now, if that isn't working out then we'll move onto using some other model with better rate policy (although, it's much better to use OpenAI itself for creating the necessary embeddings). 
+
