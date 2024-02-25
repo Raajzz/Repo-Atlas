@@ -10,11 +10,12 @@ def add_data(client, data):
         for file_data in data:
             properties = {
                 "file_route": file_data["file_route"],
-                "file_code_desc": file_data["file_code_desc"]
+                "function_name": file_data["function_name"],
+                "function_code_desc": file_data["function_code_desc"]
             }
             batch.add_data_object(
                 data_object = properties,
-                class_name = "code_desc_new_2"
+                class_name = "code_desc_new_5"
             )
 
 def create_weaviate_class(client, class_name):
@@ -38,7 +39,7 @@ def create_weaviate_class(client, class_name):
 def query_all_records(client):
     response = (
         client.query
-        .get("code_desc_new_2", ["file_route", "file_code_desc"])
+        .get("code_desc_new_5", ["file_route", "function_name", "function_code_desc"])
         .do()
     )
     return response
@@ -48,7 +49,7 @@ def query_single_record(client):
 
     response = (
         client.query
-        .get("code_desc_new_2", ["file_route", "file_code_desc"])
+        .get("code_desc_new_5", ["file_route", "function_name", "function_code_desc"])
         .with_near_text({"concepts": query_text})
         .with_limit(1)
         .do()
