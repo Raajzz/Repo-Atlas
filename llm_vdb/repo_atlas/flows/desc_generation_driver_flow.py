@@ -1,8 +1,5 @@
-from rest_framework.views import View
-from rest_framework.response import Response
-from rest_framework import status
-from llm_vdb.repo_atlas.flows.main_dict_creation_flow import MainDictCreationFlow
-from llm_vdb.repo_atlas.flows.desc_generation_utils_flow import DescGenerationUtilsFlow
+from repo_atlas.flows.main_dict_creation_flow import MainDictCreationFlow
+from repo_atlas.flows.desc_generation_utils_flow import DescGenerationUtilsFlow
 import json
 
 class DescGenerationDriverFlow:
@@ -22,3 +19,4 @@ class DescGenerationDriverFlow:
             
         except Exception as e:
             raise e
+        

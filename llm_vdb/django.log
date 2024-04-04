@@ -1,0 +1,60 @@
+2024-02-26 15:22:09,048 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
+2024-02-26 15:22:51,373 [INFO] my_app_name: https://github.com/Raajzz/py_requests_v3
+2024-02-26 15:22:51,376 [ERROR] django.request: Internal Server Error: /app/create/
+2024-02-26 15:22:51,378 [ERROR] django.server: "POST /app/create/ HTTP/1.1" 500 161
+2024-02-26 15:25:40,883 [INFO] my_app_name: https://github.com/Raajzz/py_requests_v3
+2024-02-26 15:25:40,885 [ERROR] django.request: Internal Server Error: /app/create/
+2024-02-26 15:25:40,886 [ERROR] django.server: "POST /app/create/ HTTP/1.1" 500 161
+2024-02-26 15:29:08,866 [INFO] django.utils.autoreload: D:\llm-vdb\llm_vdb\repo_atlas\flows\main_dict_creation_flow.py changed, reloading.
+2024-02-26 15:29:09,913 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
+2024-02-26 15:29:24,996 [INFO] my_app_name: https://github.com/Raajzz/py_requests_v3
+2024-02-26 15:29:27,591 [ERROR] django.request: Internal Server Error: /app/create/
+2024-02-26 15:29:27,605 [ERROR] django.server: "POST /app/create/ HTTP/1.1" 500 121
+2024-02-26 15:30:37,112 [INFO] django.utils.autoreload: D:\llm-vdb\llm_vdb\repo_atlas\flows\desc_generation_utils_flow.py changed, reloading.
+2024-02-26 15:30:38,224 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
+2024-02-26 15:30:51,298 [INFO] my_app_name: https://github.com/Raajzz/py_requests_v3
+2024-02-26 15:31:26,849 [ERROR] django.request: Internal Server Error: /app/create/
+2024-02-26 15:31:26,850 [ERROR] django.server: "POST /app/create/ HTTP/1.1" 500 235
+2024-02-26 15:58:49,303 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
+2024-02-26 16:02:13,823 [ERROR] django.request: Internal Server Error: /app/create/
+2024-02-26 16:02:13,825 [ERROR] django.server: "POST /app/create/ HTTP/1.1" 500 115
+2024-02-26 16:02:47,044 [INFO] django.utils.autoreload: D:\llm-vdb\llm_vdb\repo_atlas\views.py changed, reloading.
+2024-02-26 16:02:48,203 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
+2024-02-26 16:02:52,743 [INFO] my_app_name: https://github.com/Raajzz/py_requests_v3
+2024-02-26 16:03:27,180 [INFO] django.server: "POST /app/create/ HTTP/1.1" 200 108
+2024-02-26 16:26:35,166 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
+2024-02-26 16:27:01,024 [INFO] my_app_name: https://github.com/Raajzz/py_requests_v3
+2024-02-26 16:27:36,825 [INFO] django.server: "POST /app/create/ HTTP/1.1" 200 108
+2024-02-26 16:51:40,277 [ERROR] django.request: Internal Server Error: /app/query/
+Traceback (most recent call last):
+  File "D:\llm-vdb\venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\llm-vdb\venv\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\llm-vdb\venv\Lib\site-packages\django\views\decorators\csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\llm-vdb\venv\Lib\site-packages\django\views\generic\base.py", line 97, in view
+    self = cls(**initkwargs)
+           ^^^^^^^^^^^^^^^^^
+TypeError: QueryVectorDatabase.__init__() missing 1 required positional argument: 'class_name'
+2024-02-26 16:51:40,287 [ERROR] django.server: "POST /app/query/ HTTP/1.1" 500 80251
+2024-02-26 16:55:00,725 [INFO] django.utils.autoreload: D:\llm-vdb\llm_vdb\repo_atlas\views.py changed, reloading.
+2024-02-26 16:55:02,119 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
+2024-02-26 16:55:09,781 [INFO] django.server: "POST /app/query/ HTTP/1.1" 200 2028
+2024-02-26 16:55:40,589 [INFO] django.server: "POST /app/query/ HTTP/1.1" 200 716
+2024-02-26 16:55:57,569 [INFO] django.server: "POST /app/query/ HTTP/1.1" 200 716
+2024-02-26 17:04:58,598 [INFO] django.server: "POST /app/query/ HTTP/1.1" 200 776
+2024-02-26 17:05:32,880 [INFO] django.server: "POST /app/query/ HTTP/1.1" 200 776
+2024-02-26 17:05:45,071 [INFO] django.server: "POST /app/query/ HTTP/1.1" 200 776
+2024-02-26 17:05:59,897 [INFO] django.server: "POST /app/query/ HTTP/1.1" 200 776
+2024-02-26 17:06:35,883 [INFO] django.server: "POST /app/query/ HTTP/1.1" 200 2028
+2024-02-26 17:28:10,942 [INFO] django.utils.autoreload: D:\llm-vdb\llm_vdb\llm_vdb\settings.py changed, reloading.
+2024-02-26 17:28:15,084 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
+2024-02-26 17:28:29,762 [INFO] django.server: "POST /app/query/ HTTP/1.1" 200 2028
+2024-02-26 21:25:48,398 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
+2024-02-26 21:28:48,365 [INFO] django.server: "POST /app/query/ HTTP/1.1" 200 2081
+2024-02-26 21:28:59,051 [INFO] django.server: "POST /app/query/ HTTP/1.1" 200 799
+2024-02-26 21:29:29,962 [INFO] django.server: "POST /app/query/ HTTP/1.1" 200 702

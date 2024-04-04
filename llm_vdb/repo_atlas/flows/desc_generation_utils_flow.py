@@ -5,7 +5,7 @@ from django.conf import settings
 class DescGenerationUtilsFlow:
     def __init__(self, main_code_list):
         self.main_code_list = main_code_list
-        self.llm = OpenAI(openai_api_key= settings.API_KEY)
+        self.llm = OpenAI(openai_api_key= settings.OPENAI_API_KEY)
     
     def generate_code_desc(self):
         template = """Describe given code in 100 words\n\n{code}"""
@@ -35,3 +35,4 @@ class DescGenerationUtilsFlow:
         final_prompt = prompt.format(template_string = template_string)
         output_combined_desc = self.llm(final_prompt)
         return output_combined_desc.strip()
+

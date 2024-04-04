@@ -4,23 +4,16 @@ import codecs
 import ast
 
 class MainDictCreationFlow:
-    def __init__(self, github_url):
-        pass
-    
+
     def download_github_repository(self, github_url):
-        # Check if 'output' folder exists; if not, create it
         input_folder = "input"
         if not os.path.exists(input_folder):
             os.makedirs(input_folder)
 
-        # Extract the repository name from the GitHub URL
         repo_name = github_url.split("/")[-1].replace(".git", "")
-
-        # Define the path where the repository will be cloned
         repo_path = os.path.join(input_folder, repo_name)
 
         try:
-            # Clone the GitHub repository using the git command
             subprocess.run(["rm", "-rf", "./input/*"])
             subprocess.run(["git", "clone", github_url, repo_path], check=True)
             subprocess.run(["rm", "-rf", "./input/*/README.md"])

@@ -4,7 +4,7 @@ from django.conf import settings
 import uuid
 
 class VectorDatabaseFlow:
-    def __init__(self):
+    def __init__(self, class_name):
         self.client = weaviate.Client(
             url=settings.WEAVIATE_DB_URL,
             auth_client_secret=weaviate.AuthApiKey(api_key=settings.WEAVIATE_API_KEY),
@@ -12,10 +12,10 @@ class VectorDatabaseFlow:
                 "X-OpenAI-Api-Key": settings.OPENAI_API_KEY
                 }
             )
-        self.class_name
+        self.class_name = class_name
+        self.vdb_list = None
 
-    @staticmethod
-    def vdb_list_creation(main_code_list):
+    def create_vdb_list(self, main_code_list):
         vdb_list = []
         for each_file in main_code_list:
             for dict in each_file:
@@ -25,10 +25,9 @@ class VectorDatabaseFlow:
                     "function_code_desc": dict["function_code_desc"]
                 }
                 vdb_list.append(temp_dict)
-        return vdb_list
+        self.vdb_list = vdb_list
 
     def create_weaviate_class(self):
-        self.class_name = uuid.uuid4()
         # Creating schema for weaviate database
         class_obj = {
             "class": self.class_name,
@@ -44,12 +43,11 @@ class VectorDatabaseFlow:
             self.client.schema.create_class(class_obj)
         except weaviate.UnexpectedStatusCodeException as e:
             raise e
-        return self.class_name
 
-    def add_data(self, data):
+    def add_data(self):
         self.client.batch.configure(batch_size = 100)
         with self.client.batch as batch:
-            for file_data in data:
+            for file_data in self.vdb_list:
                 properties = {
                     "file_route": file_data["file_route"],
                     "function_name": file_data["function_name"],
